@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "target_os": ["android"],
+  "packages": [
+    {
+      "id": "org.telegram.messenger",
+      "name": "Telegram",
+      "managers": {
+        "android_apk": "https://telegram.org/dl/android/apk"
+      },
+      "required": true
+    },
+    {
+      "id": "com.discord",
+      "name": "Discord",
+      "managers": {
+        "android_apk": "https://dl.discordapp.net/apps/android/org.discord-342.apk"
+      },
+      "required": false
+    },
+    {
+      "id": "com.spotify.music",
+      "name": "Spotify",
+      "managers": {
+        "android_apk": "https://download.scdn.co/Android/SpotifyAndroid.apk"
+      },
+      "required": false
+    }
+  ],
+  "hooks": [
+    {
+      "when": "pre_install",
+      "cmd": "pm uninstall org.telegram.messenger",
+      "os": ["android"],
+      "args": []
+    },
+    {
+      "when": "pre_install",
+      "cmd": "pm uninstall org.telegram.messenger.web",
+      "os": ["android"],
+      "args": []
+    }
+  ]
+}

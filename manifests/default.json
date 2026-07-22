@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "target_os": ["windows", "linux"],
+  "packages": [
+    {
+      "id": "discord",
+      "name": "Discord",
+      "managers": {
+        "winget": "Discord.Discord",
+        "apt": "discord",
+        "pacman": "discord"
+      },
+      "post_install": "cd $env:LOCALAPPDATA\\Discord && pwsh -c 'iwr -Uri https://github.com/Vencord/Installer/releases/latest/download/VencordInstaller.exe -OutFile VencordInstaller.exe; .\\VencordInstaller.exe --install'",
+      "required": true
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "managers": {
+        "winget": "Spotify.Spotify",
+        "apt": "spotify-client",
+        "pacman": "spotify"
+      },
+      "required": false
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Desktop",
+      "managers": {
+        "winget": "Telegram.TelegramDesktop",
+        "apt": "telegram-desktop"
+      },
+      "required": false
+    }
+  ],
+  "hooks": [
+    {
+      "when": "pre_install",
+      "cmd": "powershell",
+      "os": ["windows"],
+      "args": ["-Command", "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force"]
+    }
+  ]
+}

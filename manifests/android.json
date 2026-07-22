@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "target_os": ["android"],
+  "packages": [
+    {
+      "id": "org.telegram.messenger",
+      "name": "Telegram",
+      "managers": {
+        "android_apk": "https://telegram.org/dl/android/apk"
+      },
+      "required": false,
+      "post_install": "am start -n org.telegram.messenger/.LaunchActivity"
+    },
+    {
+      "id": "com.spotify.music",
+      "name": "Spotify",
+      "managers": {
+        "android_apk": "https://spotify.en.uptodown.com/android/download"
+      },
+      "required": false
+    },
+    {
+      "id": "com.discord",
+      "name": "Discord",
+      "managers": {
+        "android_apk": "https://discord.com/api/download?platform=android"
+      },
+      "required": true
+    },
+    {
+      "id": "com.kiwibrowser.browser",
+      "name": "Kiwi Browser (Chrome-based with extensions)",
+      "managers": {
+        "android_apk": "https://kiwibrowser.com/download/"
+      },
+      "required": false
+    },
+    {
+      "id": "org.videolan.vlc",
+      "name": "VLC Media Player",
+      "managers": {
+        "android_apk": "https://get.videolan.org/vlc-android/latest/vlc-android.apk"
+      },
+      "required": false
+    }
+  ],
+  "hooks": [
+    {
+      "when": "pre_install",
+      "cmd": "settings put global verifier_verify_adb_installs 0",
+      "os": ["android"],
+      "args": []
+    },
+    {
+      "when": "post_install",
+      "cmd": "settings put global verifier_verify_adb_installs 1",
+      "os": ["android"],
+      "args": []
+    }
+  ]
+}

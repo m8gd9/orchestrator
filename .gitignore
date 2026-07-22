@@ -1,0 +1,8 @@
+orchestrator
+*.exe
+*.log
+/tmp/
+orchestrator_apk_cache/
+.vscode/
+.idea/
+*.swp

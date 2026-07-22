@@ -1,0 +1,6 @@
+--2026-07-22 21:48:23--  https://immalware.vercel.app/download?filename=WARP.conf
+Resolving immalware.vercel.app (immalware.vercel.app)... 64.29.17.131, 216.198.79.131
+Connecting to immalware.vercel.app (immalware.vercel.app)|64.29.17.131|:443... connected.
+HTTP request sent, awaiting response... 400 Bad Request
+2026-07-22 21:48:24 ERROR 400: Bad Request.
+

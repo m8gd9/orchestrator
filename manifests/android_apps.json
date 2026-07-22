@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "target_os": ["android"],
+  "packages": [
+    {
+      "id": "com.discord",
+      "name": "Discord",
+      "managers": {
+        "android_apk": "https://dl.discordapp.net/apps/android/org.discord-342.apk"
+      },
+      "required": false
+    },
+    {
+      "id": "org.telegram.messenger",
+      "name": "Telegram",
+      "managers": {
+        "android_apk": "https://telegram.org/dl/android/apk"
+      },
+      "required": false
+    },
+    {
+      "id": "com.spotify.music",
+      "name": "Spotify",
+      "managers": {
+        "android_apk": "https://download.scdn.co/Android/SpotifyAndroid.apk"
+      },
+      "required": false
+    },
+    {
+      "id": "com.viber.voip",
+      "name": "Viber",
+      "managers": {
+        "android_apk": "https://download.viber.com/android/latest/Viber.apk"
+      },
+      "required": false
+    },
+    {
+      "id": "com.whatsapp",
+      "name": "WhatsApp",
+      "managers": {
+        "android_apk": "https://www.whatsapp.com/android/current/WhatsApp.apk"
+      },
+      "required": false
+    }
+  ]
+}

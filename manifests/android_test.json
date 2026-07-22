@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "target_os": ["android"],
+  "packages": [
+    {
+      "id": "com.discord",
+      "name": "Discord",
+      "managers": {
+        "android_apk": "https://discord.com/api/download?platform=android"
+      },
+      "required": true
+    },
+    {
+      "id": "org.telegram.messenger",
+      "name": "Telegram",
+      "managers": {
+        "android_apk": "https://telegram.org/dl/android/apk"
+      },
+      "required": false
+    }
+  ]
+}

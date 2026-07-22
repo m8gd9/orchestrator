@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "target_os": ["linux"],
+  "packages": [
+    {
+      "id": "htop",
+      "name": "htop (интерактивный просмотр процессов)",
+      "managers": {
+        "apt": "htop",
+        "pacman": "htop",
+        "dnf": "htop"
+      },
+      "required": false
+    },
+    {
+      "id": "neofetch",
+      "name": "neofetch (информация о системе)",
+      "managers": {
+        "apt": "neofetch",
+        "pacman": "neofetch",
+        "dnf": "neofetch"
+      },
+      "required": false
+    },
+    {
+      "id": "tree",
+      "name": "tree (структура директорий)",
+      "managers": {
+        "apt": "tree",
+        "pacman": "tree",
+        "dnf": "tree"
+      },
+      "required": false
+    },
+    {
+      "id": "jq",
+      "name": "jq (парсер JSON в командной строке)",
+      "managers": {
+        "apt": "jq",
+        "pacman": "jq",
+        "dnf": "jq"
+      },
+      "required": false
+    },
+    {
+      "id": "tmux",
+      "name": "tmux (терминальный мультиплексор)",
+      "managers": {
+        "apt": "tmux",
+        "pacman": "tmux",
+        "dnf": "tmux"
+      },
+      "required": false
+    }
+  ],
+  "hooks": [
+    {
+      "when": "pre_install",
+      "cmd": "apt",
+      "os": ["linux"],
+      "args": ["update"]
+    }
+  ]
+}
